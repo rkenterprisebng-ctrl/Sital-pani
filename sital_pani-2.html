@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>শীতল পানী</title>
+<meta name="theme-color" content="#0ea5e9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="শীতল পানী">
+<link id="manifest-link" rel="manifest">
+<link id="apple-icon" rel="apple-touch-icon">
+<style>
+:root{--b:#0ea5e9;--b2:#0284c7;--bd:#0369a1;--bg:#f0f4f8;--w:#fff;--card:#fff;--t:#1e293b;--m:#64748b;--br:#e2e8f0;--g:#16a34a;--r:#dc2626;--o:#d97706;--p:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;overflow-x:hidden}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,select{font-family:inherit;outline:none;color:var(--t);background:#f8fafc}
+select option{background:#fff}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=month]::-webkit-calendar-picker-indicator{opacity:.5}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--b);border-radius:4px}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.screen{display:none;min-height:100vh;padding-bottom:70px}
+.screen.on{display:block}
+
+/* TOP BAR */
+.topbar{background:linear-gradient(135deg,var(--b),var(--bd));padding:14px 16px 56px;position:relative;overflow:hidden}
+.topbar:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:50px;background:var(--bg);border-radius:28px 28px 0 0}
+.tb-row{display:flex;justify-content:space-between;align-items:center}
+.tb-menu{background:rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;color:#fff;font-size:17px;border:none}
+.tb-center{text-align:center}
+.tb-sub{font-size:12px;color:rgba(255,255,255,.8)}
+.tb-title{font-size:20px;font-weight:900;color:#fff}
+.tb-profile{background:rgba(255,255,255,.2);border-radius:50%;width:36px;height:36px;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;border:none}
+.htabs{display:flex;margin-top:14px;border-radius:0;gap:2px}
+.htab{flex:1;padding:9px 4px;text-align:center;font-size:12px;font-weight:700;color:rgba(255,255,255,.65);border-bottom:2px solid transparent;background:none;border:none;border-bottom:2px solid transparent}
+.htab.on{color:#fff;border-bottom:2px solid #fff}
+
+/* STAT CARDS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px;margin-top:-8px;position:relative;z-index:2}
+.scard{background:var(--w);border-radius:14px;padding:13px;box-shadow:0 2px 12px rgba(0,0,0,.08);display:flex;align-items:center;gap:10px}
+.scard-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.scard-val{font-size:15px;font-weight:900}
+.scard-lbl{font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:.3px;margin-top:1px}
+
+/* SECTION */
+.sec{padding:14px 14px 0}
+.sec-t{font-size:14px;font-weight:800;margin-bottom:12px}
+
+/* QUICK ACTIONS */
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qa-btn{background:var(--w);border-radius:14px;padding:14px 6px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);border:none;cursor:pointer}
+.qa-btn:active{transform:scale(.95)}
+.qa-ic{width:46px;height:46px;border-radius:13px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:21px;position:relative}
+.qa-plus{position:absolute;bottom:-4px;right:-4px;background:var(--b);color:#fff;border-radius:50%;width:17px;height:17px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.qa-lbl{font-size:10px;font-weight:700;color:var(--t);line-height:1.3}
+
+/* MENU GRID */
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mc{background:var(--w);border-radius:16px;padding:18px 8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;border:none}
+.mc:active{transform:scale(.97)}
+.mc-ic{font-size:30px;margin-bottom:7px;display:block}
+.mc-lbl{font-size:11px;font-weight:700;color:var(--t)}
+
+/* PAGE HEADER */
+.phdr{background:linear-gradient(135deg,var(--b),var(--bd));padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+.pback{background:rgba(255,255,255,.2);border:none;border-radius:10px;padding:7px 12px;color:#fff;font-size:14px;font-weight:700}
+.ptitle{font-size:16px;font-weight:800;color:#fff;flex:1}
+.pact{display:flex;gap:6px}
+.pab{background:rgba(255,255,255,.2);border:none;border-radius:8px;padding:7px 10px;font-size:15px;color:#fff}
+
+/* SEARCH */
+.srch{margin:12px 14px;position:relative}
+.srch input{width:100%;background:var(--w);border:1px solid var(--br);border-radius:12px;padding:11px 16px 11px 40px;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.srch:before{content:'🔍';position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+
+/* CUSTOMER CARD */
+.cc{background:var(--w);border-radius:15px;padding:13px 15px;margin:0 14px 9px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;gap:11px;cursor:pointer;border-left:4px solid var(--b)}
+.cc.due{border-left-color:var(--r)}
+.cc.ok{border-left-color:var(--g)}
+.cc-av{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--b),#38bdf8);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;flex-shrink:0}
+.cc-name{font-weight:800;font-size:14px}
+.cc-meta{font-size:11px;color:var(--m);margin-top:2px;line-height:1.5}
+.jbs{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.jb{border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700}
+.jb1{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.jb2{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.jb3{background:#faf5ff;color:#6d28d9;border:1px solid #ddd6fe}
+.chip-due{background:#fee2e2;color:var(--r);border-radius:7px;padding:3px 8px;font-size:10px;font-weight:700}
+.chip-ok{background:#dcfce7;color:var(--g);border-radius:7px;padding:3px 8px;font-size:10px;font-weight:700}
+.chip-new{background:#f1f5f9;color:var(--m);border-radius:7px;padding:3px 8px;font-size:10px;font-weight:600}
+
+/* DETAIL */
+.dh{background:linear-gradient(135deg,var(--b),var(--bd));margin:12px;border-radius:20px;padding:16px;color:#fff;position:relative;overflow:hidden}
+.dh:before{content:'💧';position:absolute;right:-8px;bottom:-8px;font-size:70px;opacity:.1}
+.dav{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0}
+.dsg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ds{background:rgba(255,255,255,.15);border-radius:11px;padding:10px;text-align:center}
+.ds-v{font-size:13px;font-weight:900;margin-bottom:2px}
+.ds-l{font-size:9px;opacity:.8;text-transform:uppercase}
+.jsg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px;margin:10px 0}
+.js{background:var(--w);border-radius:13px;padding:11px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.js-v{font-size:19px;font-weight:900;margin-bottom:2px}
+.js-l{font-size:10px;color:var(--m)}
+.abr{display:flex;gap:7px;padding:0 14px;margin-bottom:4px}
+.ab{flex:1;border-radius:13px;padding:12px;font-size:13px;font-weight:800;color:#fff;border:none;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+
+/* TIMELINE */
+.tlw{padding:0 14px 10px}
+.tlt{font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px}
+.tli{background:var(--w);border-radius:13px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;gap:9px;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+.tlic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ti-del .tlic{background:#eff6ff}
+.ti-pay .tlic{background:#dcfce7}
+.ti-ret .tlic{background:#fffbeb}
+.ti-del-t{color:var(--b);font-weight:800;font-size:13px}
+.ti-pay-t{color:var(--g);font-weight:800;font-size:13px}
+.ti-ret-t{color:var(--o);font-weight:800;font-size:13px}
+.tdate{font-size:10px;color:var(--m)}
+.tnote{font-size:11px;color:var(--m);margin-top:2px}
+.tdel{background:#fee2e2;border:none;color:var(--r);border-radius:7px;padding:5px 8px;font-size:12px;flex-shrink:0}
+
+/* DEL CARD */
+.dlc{background:var(--w);border-radius:13px;padding:11px 13px;margin:0 14px 7px;display:flex;align-items:center;gap:9px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid var(--b)}
+.dlc-ic{width:34px;height:34px;border-radius:9px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+/* JAR CARD */
+.jcc{background:var(--w);border-radius:15px;padding:13px 15px;margin:0 14px 9px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.jpb{background:#f1f5f9;border-radius:999px;height:5px;overflow:hidden;margin:9px 0 5px}
+.jpf{height:100%;background:linear-gradient(90deg,var(--o),var(--g));border-radius:999px}
+
+/* SUMMARY */
+.scard2{background:var(--w);border-radius:15px;padding:15px;margin:0 14px 11px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.srow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--br)}
+.srow:last-child{border:none}
+.duc{background:var(--w);border-radius:13px;padding:11px 13px;margin:0 14px 7px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid var(--r);cursor:pointer}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--w);border-top:1px solid var(--br);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnb{flex:1;padding:9px 4px 7px;text-align:center;font-size:9px;font-weight:700;color:var(--m);background:none;border:none}
+.bnb.on{color:var(--b)}
+.bnb-ic{font-size:19px;display:block;margin-bottom:2px}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:200;animation:fi .2s}
+.modal{background:var(--w);border-radius:22px 22px 0 0;padding:20px 16px 38px;width:100%;max-height:90vh;overflow-y:auto;animation:su .25s}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mtitle{font-size:17px;font-weight:800}
+.mx{background:#f1f5f9;border:none;border-radius:9px;width:32px;height:32px;font-size:17px;color:var(--m);display:flex;align-items:center;justify-content:center}
+.fl{margin-bottom:13px}
+.fl-l{font-size:11px;color:var(--b);font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.inp{width:100%;background:#f8fafc;border:1.5px solid var(--br);border-radius:11px;padding:11px 13px;color:var(--t);font-size:15px}
+.inp:focus{border-color:var(--b);background:#fff}
+.inpr{display:flex;gap:7px}
+.sbtn{width:100%;padding:14px;border-radius:14px;font-size:15px;font-weight:800;color:#fff;border:none;margin-top:5px;background:linear-gradient(135deg,var(--b),var(--bd));box-shadow:0 4px 14px rgba(14,165,233,.3)}
+.szbtns{display:flex;gap:7px}
+.szbtn{flex:1;padding:9px;border-radius:9px;font-weight:700;font-size:14px;border:2px solid var(--br);background:#f8fafc;color:var(--m)}
+.szbtn.on{border-color:var(--b);background:#eff6ff;color:var(--b)}
+.mr{display:flex;gap:7px;margin-bottom:12px}
+.ms{flex:1;background:#f8fafc;border:1px solid var(--br);border-radius:9px;padding:9px 5px;text-align:center}
+.ms-v{font-size:12px;font-weight:800;margin-bottom:1px}
+.ms-l{font-size:9px;color:var(--m);text-transform:uppercase}
+.wbox{background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 12px;font-size:12px;color:var(--o);margin-bottom:12px}
+.ibox{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:9px 12px;font-size:12px;color:var(--bd);margin-bottom:11px}
+
+/* PAY CONFIRM */
+.pconf{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:300;animation:fi .2s}
+.pbox{background:var(--w);border-radius:22px;padding:28px 22px;text-align:center;max-width:290px;width:90%;animation:su .25s;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+
+/* TOAST */
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);color:#fff;padding:9px 20px;border-radius:28px;font-weight:700;font-size:13px;z-index:999;animation:fi .3s;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.2);pointer-events:none}
+
+/* EMPTY */
+.empty{text-align:center;padding:44px 20px;color:var(--m)}
+.ei{font-size:44px;margin-bottom:10px;opacity:.5}
+
+/* INSTALL */
+.ibar{display:none;position:fixed;bottom:62px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;background:var(--w);border:1px solid var(--br);border-radius:14px;padding:11px 13px;z-index:150;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes su{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HOME -->
+<div id="s-home" class="screen on">
+  <div class="topbar">
+    <div class="tb-row">
+      <button class="tb-menu" onclick="G.go('s-settings')">☰</button>
+      <div class="tb-center"><div class="tb-sub">Welcome back,</div><div class="tb-title">শীতল পানী</div></div>
+      <button class="tb-profile">👤</button>
+    </div>
+    <div class="htabs">
+      <button class="htab on" onclick="G.htab('dash',this)">DASHBOARD</button>
+      <button class="htab" onclick="G.htab('biz',this)">My Business</button>
+    </div>
+  </div>
+  <div id="h-stats" class="stats"></div>
+  <div id="h-dash">
+    <div class="sec">
+      <div class="sec-t">Quick Actions</div>
+      <div class="qa-grid">
+        <button class="qa-btn" onclick="G.om('addDel')"><div class="qa-ic" style="background:#eff6ff">🚚<span class="qa-plus">+</span></div><div class="qa-lbl">Create Delivery</div></button>
+        <button class="qa-btn" onclick="G.om('addCust')"><div class="qa-ic" style="background:#f0fdf4">👥<span class="qa-plus">+</span></div><div class="qa-lbl">Create Customer</div></button>
+        <button class="qa-btn" onclick="G.om('addPay')"><div class="qa-ic" style="background:#fef3c7">💰<span class="qa-plus">+</span></div><div class="qa-lbl">Create Payment</div></button>
+        <button class="qa-btn" onclick="G.om('addRet')"><div class="qa-ic" style="background:#faf5ff">↩️<span class="qa-plus">+</span></div><div class="qa-lbl">Jar Return</div></button>
+        <button class="qa-btn" onclick="G.om('addExp')"><div class="qa-ic" style="background:#fff1f2">💸<span class="qa-plus">+</span></div><div class="qa-lbl">Expense</div></button>
+      </div>
+    </div>
+    <div class="sec" style="margin-top:14px">
+      <div class="sec-t">Menu</div>
+      <div class="mg">
+        <button class="mc" onclick="G.go('s-custs')"><span class="mc-ic">👥</span><div class="mc-lbl">Customers</div></button>
+        <button class="mc" onclick="G.go('s-dels')"><span class="mc-ic">🚚</span><div class="mc-lbl">Deliveries</div></button>
+        <button class="mc" onclick="G.go('s-jars')"><span class="mc-ic">🫙</span><div class="mc-lbl">Jar হিচাব</div></button>
+        <button class="mc" onclick="G.go('s-summary')"><span class="mc-ic">📊</span><div class="mc-lbl">Summary</div></button>
+        <button class="mc" onclick="G.go('s-report')"><span class="mc-ic">📋</span><div class="mc-lbl">Report</div></button>
+        <button class="mc" onclick="G.om('backup')"><span class="mc-ic">🔒</span><div class="mc-lbl">Backup</div></button>
+        <button class="mc" onclick="G.go('s-exp')"><span class="mc-ic">💸</span><div class="mc-lbl">Expenses</div></button>
+      </div>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+  <div id="h-biz" style="display:none;padding:14px"></div>
+</div>
+
+<!-- CUSTOMERS -->
+<div id="s-custs" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-home')">←</button>
+    <div class="ptitle">Customers</div>
+    <div class="pact"><button class="pab" onclick="G.om('addCust')">+</button></div>
+  </div>
+  <div class="srch"><input id="csrch" placeholder="নাম বা ফোনেৰে বিচাৰক..." oninput="G.rCusts()"></div>
+  <div id="clist"></div>
+</div>
+
+<!-- DETAIL -->
+<div id="s-det" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-custs')">←</button>
+    <div class="ptitle" id="dtitle">গ্ৰাহক</div>
+    <div class="pact">
+      <button class="pab" id="dwa">📲</button>
+      <button class="pab" id="dedit">✏️</button>
+      <button class="pab" id="ddel" style="color:#fca5a5">🗑</button>
+    </div>
+  </div>
+  <div id="dcont"></div>
+</div>
+
+<!-- DELIVERIES -->
+<div id="s-dels" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-home')">←</button>
+    <div class="ptitle">Deliveries</div>
+    <div class="pact"><button class="pab" onclick="G.om('addDel')">+</button></div>
+  </div>
+  <div id="dlist" style="padding-top:10px"></div>
+</div>
+
+<!-- JARS -->
+<div id="s-jars" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-home')">←</button>
+    <div class="ptitle">🫙 জাৰ হিচাব</div>
+  </div>
+  <div id="jcont" style="padding-top:12px"></div>
+</div>
+
+<!-- SUMMARY -->
+<div id="s-summary" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-home')">←</button>
+    <div class="ptitle">📊 Summary</div>
+  </div>
+  <div id="sumcont" style="padding-top:14px"></div>
+</div>
+
+<!-- REPORT -->
+<div id="s-report" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-home')">←</button>
+    <div class="ptitle">📋 Monthly Report</div>
+  </div>
+  <div style="padding:14px">
+    <div class="fl"><div class="fl-l">মাহ বাছক</div><input class="inp" type="month" id="rmonth" oninput="G.rReport()"></div>
+    <div id="rcont"></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="s-settings" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-home')">←</button>
+    <div class="ptitle">⚙️ Settings</div>
+  </div>
+  <div style="padding:14px">
+    <div class="scard2">
+      <div style="font-weight:800;font-size:15px;margin-bottom:10px">ব্যৱসায়ৰ তথ্য</div>
+      <div style="font-size:13px;color:var(--m);line-height:2">
+        <div>💧 শীতল পানী</div>
+        <div>📍 Raghunandanpur, Boitamari, Bongaigaon</div>
+        <div>📞 +918876071769</div>
+      </div>
+    </div>
+    <button onclick="G.om('backup')" style="width:100%;background:var(--w);border:1px solid var(--br);border-radius:13px;padding:13px;font-size:14px;font-weight:700;color:var(--t);margin-bottom:9px;box-shadow:0 1px 4px rgba(0,0,0,.05)">🔒 Backup &amp; Restore</button>
+    <button onclick="G.go('s-report')" style="width:100%;background:var(--w);border:1px solid var(--br);border-radius:13px;padding:13px;font-size:14px;font-weight:700;color:var(--t);box-shadow:0 1px 4px rgba(0,0,0,.05)">📋 Monthly Report</button>
+  </div>
+</div>
+
+<!-- EXPENSES -->
+<div id="s-exp" class="screen">
+  <div class="phdr">
+    <button class="pback" onclick="G.go('s-home')">←</button>
+    <div class="ptitle">💸 Expenses</div>
+    <div class="pact"><button class="pab" onclick="G.om('addExp')">+</button></div>
+  </div>
+  <div id="explist" style="padding-top:10px"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="bnb on" id="bn-home" onclick="G.bn('home')"><span class="bnb-ic">🏠</span>Home</button>
+  <button class="bnb" id="bn-custs" onclick="G.bn('custs')"><span class="bnb-ic">👥</span>Customers</button>
+  <button class="bnb" id="bn-dels" onclick="G.bn('dels')"><span class="bnb-ic">🚚</span>Deliveries</button>
+  <button class="bnb" id="bn-jars" onclick="G.bn('jars')"><span class="bnb-ic">🫙</span>Jars</button>
+  <button class="bnb" id="bn-set" onclick="G.bn('set')"><span class="bnb-ic">⚙️</span>Settings</button>
+</div>
+
+</div><!-- #app -->
+
+<div id="mwrap"></div>
+<div id="twrap"></div>
+<div id="pcwrap"></div>
+
+<div class="ibar" id="ibar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div style="width:38px;height:38px;background:linear-gradient(135deg,var(--b),var(--bd));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">💧</div>
+    <div style="flex:1"><div style="font-weight:800;font-size:13px">App Install কৰক</div><div style="font-size:11px;color:var(--m)">Home Screen-ত যোগ কৰক</div></div>
+    <button id="ibtn" style="background:var(--b);border:none;border-radius:9px;padding:7px 13px;color:#fff;font-weight:700;font-size:12px">Install</button>
+    <button onclick="document.getElementById('ibar').style.display='none'" style="background:#f1f5f9;border:none;border-radius:7px;padding:6px 8px;color:var(--m)">✕</button>
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const BIZ={name:"শীতল পানী",addr:"Raghunandanpur, Boitamari, Bongaigaon",phone:"+918876071769"};
+const EXP_CATS=["গাড়ীৰ খৰচ","মজুৰি","ভাড়া","বিদ্যুৎ","মেৰামতি","কাঁচামাল","অন্যান্য"];
+const MONTHS=["জানুৱাৰী","ফেব্ৰুৱাৰী","মাৰ্চ","এপ্ৰিল","মে","জুন","জুলাই","আগষ্ট","ছেপ্টেম্বৰ","অক্টোবৰ","নৱেম্বৰ","ডিচেম্বৰ"];
+const SIZES=["20L","10L","5L"];
+const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2});
+const td=()=>new Date().toISOString().split("T")[0];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+const sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let C=ld("sp_c",[]),D=ld("sp_d",[]),P=ld("sp_p",[]),R=ld("sp_r",[]),E=ld("sp_e",[]);
+let AID=null,tt2,pct;
+const save=()=>{sv("sp_c",C);sv("sp_d",D);sv("sp_p",P);sv("sp_r",R);sv("sp_e",E)};
+
+// ─── STATS ───────────────────────────────────────────────────────────────────
+function cs(id){
+  const c=C.find(x=>x.id===id)||{pricePerJar:0};
+  const ds=D.filter(d=>d.cid===id),ps=P.filter(p=>p.cid===id),rs=R.filter(r=>r.cid===id);
+  const bill=ds.reduce((s,d)=>s+d.jars*(c.pricePerJar||0),0);
+  const paid=ps.reduce((s,p)=>s+p.amount,0);
+  const del=ds.reduce((s,d)=>s+d.jars,0),ret=rs.reduce((s,r)=>s+r.jars,0);
+  return{jars:del,ret,with:del-ret,bill,paid,due:bill-paid};
+}
+
+// ─── TOAST ───────────────────────────────────────────────────────────────────
+function toast(msg,color){
+  color=color||"#16a34a";
+  document.getElementById("twrap").innerHTML='<div class="toast" style="background:'+color+'">'+msg+'</div>';
+  clearTimeout(tt2);tt2=setTimeout(()=>document.getElementById("twrap").innerHTML="",2600);
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+const G={
+  go:function(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+    document.getElementById(id).classList.add("on");
+    window.scrollTo(0,0);
+    if(id==="s-home")this.rHome();
+    if(id==="s-custs")this.rCusts();
+    if(id==="s-dels")this.rDels();
+    if(id==="s-jars")this.rJars();
+    if(id==="s-exp")this.rExp();
+    if(id==="s-summary")this.rSum();
+    if(id==="s-report"){
+      const n=new Date();
+      document.getElementById("rmonth").value=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");
+      this.rReport();
+    }
+  },
+
+  bn:function(k){
+    document.querySelectorAll(".bnb").forEach(b=>b.classList.remove("on"));
+    document.getElementById("bn-"+k).classList.add("on");
+    const m={home:"s-home",custs:"s-custs",dels:"s-dels",jars:"s-jars",set:"s-settings"};
+    this.go(m[k]);
+  },
+
+  htab:function(tab,el){
+    document.querySelectorAll(".htab").forEach(t=>t.classList.remove("on"));
+    el.classList.add("on");
+    document.getElementById("h-dash").style.display=tab==="dash"?"block":"none";
+    document.getElementById("h-biz").style.display=tab==="biz"?"block":"none";
+    if(tab==="biz")this.rBiz();
+  },
+
+  // ─── HOME ─────────────────────────────────────────────────────────────────
+  rHome:function(){
+    const tB=C.reduce((s,c)=>s+cs(c.id).bill,0);
+    const tP=C.reduce((s,c)=>s+cs(c.id).paid,0);
+    const tD=tB-tP,tJ=D.reduce((s,d)=>s+d.jars,0),tR=R.reduce((s,r)=>s+r.jars,0);
+    document.getElementById("h-stats").innerHTML=
+      '<div class="scard"><div class="scard-ic" style="background:#eff6ff">👥</div><div><div class="scard-val" style="color:var(--b)">'+C.length+'</div><div class="scard-lbl">Customers</div></div></div>'+
+      '<div class="scard"><div class="scard-ic" style="background:#dcfce7">💰</div><div><div class="scard-val" style="color:var(--g)">'+fmt(tP)+'</div><div class="scard-lbl">Total Received</div></div></div>'+
+      '<div class="scard"><div class="scard-ic" style="background:#fee2e2">⚠️</div><div><div class="scard-val" style="color:var(--r)">'+fmt(tD)+'</div><div class="scard-lbl">Total Due</div></div></div>'+
+      '<div class="scard"><div class="scard-ic" style="background:#faf5ff">🫙</div><div><div class="scard-val" style="color:var(--p)">'+(tJ-tR)+'</div><div class="scard-lbl">Jars Out</div></div></div>';
+  },
+
+  rBiz:function(){
+    const tB=C.reduce((s,c)=>s+cs(c.id).bill,0),tP=C.reduce((s,c)=>s+cs(c.id).paid,0),tD=tB-tP;
+    const tJ=D.reduce((s,d)=>s+d.jars,0),tR=R.reduce((s,r)=>s+r.jars,0);
+    const rows=[
+      {l:"মুঠ গ্ৰাহক",v:C.length+"জন",c:"var(--b)"},
+      {l:"মুঠ জাৰ দিলে",v:tJ+"টা",c:"var(--b)"},
+      {l:"জাৰ ঘূৰাল",v:tR+"টা",c:"var(--o)"},
+      {l:"হাতত আছে",v:(tJ-tR)+"টা",c:"var(--p)"},
+      {l:"মুঠ বিল",v:fmt(tB),c:"var(--t)"},
+      {l:"মুঠ পোৱা",v:fmt(tP),c:"var(--g)"},
+      {l:"মুঠ বাকী",v:fmt(tD),c:tD>0?"var(--r)":"var(--g)"},
+      {l:"মুঠ Expense",v:fmt(E.reduce((s,e)=>s+e.amount,0)),c:"var(--r)"},
+      {l:"Net Profit",v:fmt(tP-E.reduce((s,e)=>s+e.amount,0)),c:"var(--g)"},
+    ];
+    document.getElementById("h-biz").innerHTML=
+      '<div class="scard2">'+
+      '<div style="font-weight:800;font-size:15px;margin-bottom:12px">📊 ব্যৱসায়ৰ সাৰাংশ</div>'+
+      rows.map(r=>'<div class="srow"><span style="color:var(--m);font-size:13px">'+r.l+'</span><span style="color:'+r.c+';font-weight:800;font-size:14px">'+r.v+'</span></div>').join("")+
+      '</div>';
+  },
+
+  // ─── CUSTOMERS ────────────────────────────────────────────────────────────
+  rCusts:function(){
+    const q=(document.getElementById("csrch")?.value||"").toLowerCase();
+    const fc=C.filter(c=>c.name.toLowerCase().includes(q)||(c.phone||"").includes(q));
+    const el=document.getElementById("clist");
+    if(!fc.length){el.innerHTML='<div class="empty"><div class="ei">👥</div><div>গ্ৰাহক নাই</div></div>';return;}
+    el.innerHTML=fc.map(c=>{
+      const s=cs(c.id),cls=s.due>0?"due":s.bill>0?"ok":"";
+      return '<div class="cc '+cls+'" onclick="G.oDet(\''+c.id+'\')">'
+        +'<div class="cc-av">'+c.name.charAt(0)+'</div>'
+        +'<div style="flex:1;min-width:0">'
+        +'<div class="cc-name">'+c.name+'</div>'
+        +'<div class="cc-meta">'+(c.phone?"📞"+c.phone+"  ":"")+"💧"+fmt(c.pricePerJar)+"/জাৰ"+(c.route?" · 🗺️"+c.route:"")+'</div>'
+        +'<div class="jbs">'
+        +'<span class="jb jb1">🚚 '+s.jars+'টা</span>'
+        +'<span class="jb jb2">↩️ '+s.ret+'টা</span>'
+        +'<span class="jb jb3">🫙 '+s.with+'টা</span>'
+        +'</div></div>'
+        +'<div style="text-align:right;flex-shrink:0">'
+        +(s.due>0?'<div style="font-size:14px;font-weight:900;color:var(--r)">'+fmt(s.due)+'</div><div class="chip-due">বাকী</div>'
+          :s.bill>0?'<div class="chip-ok">✓ চাফা</div>'
+          :'<div class="chip-new">নতুন</div>')
+        +'</div></div>';
+    }).join("");
+  },
+
+  // ─── DETAIL ───────────────────────────────────────────────────────────────
+  oDet:function(id){
+    AID=id;
+    const c=C.find(x=>x.id===id);
+    document.getElementById("dtitle").textContent=c.name;
+    document.getElementById("dwa").onclick=()=>G.sWA(id);
+    document.getElementById("dedit").onclick=()=>G.om("editCust");
+    document.getElementById("ddel").onclick=()=>G.delCust(id);
+    this.rDet();
+    this.go("s-det");
+  },
+
+  rDet:function(){
+    const c=C.find(x=>x.id===AID);if(!c)return;
+    const s=cs(AID);
+    const tl=[
+      ...D.filter(d=>d.cid===AID).map(d=>({...d,_t:"del"})),
+      ...P.filter(p=>p.cid===AID).map(p=>({...p,_t:"pay"})),
+      ...R.filter(r=>r.cid===AID).map(r=>({...r,_t:"ret"})),
+    ].sort((a,b)=>b.date.localeCompare(a.date));
+
+    document.getElementById("dcont").innerHTML=
+      '<div class="dh">'
+      +'<div style="display:flex;gap:12px;align-items:flex-start">'
+      +'<div class="dav">'+c.name.charAt(0)+'</div>'
+      +'<div style="flex:1">'
+      +'<div style="font-size:19px;font-weight:900">'+c.name+'</div>'
+      +(c.phone?'<div style="font-size:12px;opacity:.85;margin-top:3px">📞 '+c.phone+'</div>':"")
+      +(c.addr?'<div style="font-size:12px;opacity:.7;margin-top:1px">📍 '+c.addr+'</div>':"")
+      +'<div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap">'
+      +'<span style="background:rgba(255,255,255,.2);border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700">💧'+fmt(c.pricePerJar)+"/জাৰ</span>"
+      +'<span style="background:rgba(255,255,255,.2);border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700">'+(c.size||"20L")+"</span>"
+      +(c.route?'<span style="background:rgba(255,255,255,.2);border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700">🗺️'+c.route+'</span>':"")
+      +'</div></div></div>'
+      +'<div class="dsg">'
+      +'<div class="ds"><div class="ds-v">'+fmt(s.bill)+'</div><div class="ds-l">মুঠ বিল</div></div>'
+      +'<div class="ds"><div class="ds-v" style="color:#86efac">'+fmt(s.paid)+'</div><div class="ds-l">পোৱা হ\'ল</div></div>'
+      +'<div class="ds" style="grid-column:span 2;background:'+(s.due>0?"rgba(239,68,68,.25)":"rgba(34,197,94,.2)")+'"><div class="ds-v" style="font-size:19px">'+fmt(s.due)+'</div><div class="ds-l">'+(s.due>0?"⚠️ বাকী আছে":"✅ সম্পূৰ্ণ পৰিশোধ")+'</div></div>'
+      +'</div></div>'
+
+      +'<div class="jsg">'
+      +'<div class="js"><div class="js-v" style="color:var(--b)">'+s.jars+'</div><div class="js-l">🚚 দিলে</div></div>'
+      +'<div class="js"><div class="js-v" style="color:var(--o)">'+s.ret+'</div><div class="js-l">↩️ ঘূৰাল</div></div>'
+      +'<div class="js"><div class="js-v" style="color:var(--p)">'+s.with+'</div><div class="js-l">🫙 হাতত</div></div>'
+      +'</div>'
+
+      +'<div class="abr">'
+      +'<button class="ab" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)" onclick="G.om(\'addDel\')">🚚 Delivery</button>'
+      +'<button class="ab" style="background:linear-gradient(135deg,#16a34a,#15803d)" onclick="G.om(\'addPay\')">💰 Payment</button>'
+      +'<button class="ab" style="background:linear-gradient(135deg,#d97706,#b45309);padding:12px 8px" onclick="G.om(\'addRet\')">↩️</button>'
+      +'<button class="ab" style="background:linear-gradient(135deg,#25d366,#128c7e);padding:12px 8px" onclick="G.sWA(\''+AID+'\')">📲</button>'
+      +'</div>'
+
+      +'<div class="tlw">'
+      +'<div class="tlt">লেনদেনৰ ইতিহাস ('+tl.length+'টা)</div>'
+      +(!tl.length?'<div class="empty" style="padding:20px"><div class="ei">📭</div><div>কোনো লেনদেন নাই</div></div>':"")
+      +tl.map(item=>{
+        const tc=item._t==="del"?"ti-del":item._t==="pay"?"ti-pay":"ti-ret";
+        const ic=item._t==="del"?"🚚":item._t==="pay"?"💵":"↩️";
+        const txt=item._t==="del"?item.jars+"টা "+(item.size||"20L")+" — "+fmt(item.amount):item._t==="pay"?"পেমেন্ট — "+fmt(item.amount):"↩️ "+item.jars+"টা জাৰ return";
+        const txc="ti-"+item._t+"-t";
+        const delfn=item._t==="del"?"G.de('D','"+item.id+"')":item._t==="pay"?"G.de('P','"+item.id+"')":"G.de('R','"+item.id+"')";
+        return '<div class="tli '+tc+'">'
+          +'<div class="tlic">'+ic+'</div>'
+          +'<div style="flex:1"><div style="display:flex;justify-content:space-between"><span class="'+txc+'">'+txt+'</span><span class="tdate">'+item.date+'</span></div>'
+          +(item.note?'<div class="tnote">'+item.note+'</div>':"")
+          +'</div><button class="tdel" onclick="'+delfn+'">🗑</button></div>';
+      }).join("")
+      +'</div>';
+  },
+
+  // ─── DELIVERIES ───────────────────────────────────────────────────────────
+  rDels:function(){
+    const tJ=D.filter(d=>d.date===td()).reduce((s,d)=>s+d.jars,0);
+    const el=document.getElementById("dlist");
+    if(!D.length){el.innerHTML='<div class="empty"><div class="ei">🚚</div><div>কোনো ডেলিভাৰী নাই</div></div>';return;}
+    el.innerHTML='<div style="padding:0 14px 8px;font-size:12px;font-weight:700;color:var(--b)">আজি: '+tJ+'টা জাৰ</div>'
+      +D.slice(0,80).map(d=>{
+        const c=C.find(x=>x.id===d.cid);
+        return '<div class="dlc">'
+          +'<div class="dlc-ic">🚚</div>'
+          +'<div style="flex:1"><div style="font-weight:800;font-size:14px">'+(c?.name||"—")+'</div>'
+          +'<div style="font-size:11px;color:var(--m)">'+d.jars+'টা '+(d.size||"20L")+' · '+fmt(d.amount)+' · '+d.date+(d.note?" · "+d.note:"")+'</div></div>'
+          +'<button onclick="G.qRet(\''+d.cid+'\')" style="background:#fffbeb;border:1px solid #fde68a;color:var(--o);border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;flex-shrink:0">↩️</button>'
+          +'<button onclick="G.qPay(\''+d.cid+'\')" style="background:#dcfce7;border:1px solid #bbf7d0;color:var(--g);border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;flex-shrink:0">💰</button>'
+          +'<button class="tdel" onclick="G.de(\'D\',\''+d.id+'\')">🗑</button>'
+          +'</div>';
+      }).join("");
+  },
+
+  // ─── JARS ─────────────────────────────────────────────────────────────────
+  rJars:function(){
+    const tJ=D.reduce((s,d)=>s+d.jars,0),tR=R.reduce((s,r)=>s+r.jars,0);
+    const custs=C.map(c=>({c,s:cs(c.id)})).filter(x=>x.s.jars>0).sort((a,b)=>b.s.with-a.s.with);
+    const el=document.getElementById("jcont");
+    el.innerHTML=
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 14px;margin-bottom:13px">'
+      +'<div class="js"><div class="js-v" style="color:var(--b)">'+tJ+'</div><div class="js-l">🚚 মুঠ দিলে</div></div>'
+      +'<div class="js"><div class="js-v" style="color:var(--o)">'+tR+'</div><div class="js-l">↩️ ঘূৰাল</div></div>'
+      +'<div class="js"><div class="js-v" style="color:var(--p)">'+(tJ-tR)+'</div><div class="js-l">🫙 হাতত</div></div>'
+      +'</div>'
+      +'<div style="padding:0 14px 8px;font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.8px">গ্ৰাহক অনুযায়ী</div>'
+      +(!custs.length?'<div class="empty"><div class="ei">🫙</div><div>কোনো জাৰ নাই</div></div>':"")
+      +custs.map(({c,s})=>{
+        const pct=s.jars>0?Math.round((s.ret/s.jars)*100):0;
+        return '<div class="jcc" onclick="G.oDet(\''+c.id+'\')">'
+          +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">'
+          +'<div><div style="font-weight:800;font-size:14px">'+c.name+'</div><div style="font-size:11px;color:var(--m)">'+(c.phone?"📞"+c.phone+"  ":"")+(c.size||"20L")+'</div></div>'
+          +'<div>'+(s.with>0?'<span style="background:#faf5ff;border:1px solid #ddd6fe;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--p)">🫙 '+s.with+'টা হাতত</span>':'<span style="background:#dcfce7;border:1px solid #bbf7d0;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700;color:var(--g)">✓ সব ঘূৰাল</span>')+'</div>'
+          +'</div>'
+          +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px">'
+          +'<div style="background:#eff6ff;border-radius:8px;padding:7px;text-align:center"><div style="font-size:15px;font-weight:900;color:var(--b)">'+s.jars+'</div><div style="font-size:9px;color:var(--m)">দিলে</div></div>'
+          +'<div style="background:#fffbeb;border-radius:8px;padding:7px;text-align:center"><div style="font-size:15px;font-weight:900;color:var(--o)">'+s.ret+'</div><div style="font-size:9px;color:var(--m)">ঘূৰাল</div></div>'
+          +'<div style="background:#faf5ff;border-radius:8px;padding:7px;text-align:center"><div style="font-size:15px;font-weight:900;color:var(--p)">'+s.with+'</div><div style="font-size:9px;color:var(--m)">হাতত</div></div>'
+          +'</div>'
+          +'<div class="jpb"><div class="jpf" style="width:'+pct+'%"></div></div>'
+          +'<div style="display:flex;justify-content:space-between;align-items:center">'
+          +'<div style="font-size:10px;color:var(--m)">ঘূৰাই দিলে '+pct+'%</div>'
+          +'<button onclick="event.stopPropagation();G.qRet(\''+c.id+'\')" style="background:#fffbeb;border:1px solid #fde68a;color:var(--o);border-radius:7px;padding:3px 9px;font-size:11px;font-weight:700">↩️ Return</button>'
+          +'</div></div>';
+      }).join("");
+  },
+
+  // ─── SUMMARY ──────────────────────────────────────────────────────────────
+  rSum:function(){
+    const tB=C.reduce((s,c)=>s+cs(c.id).bill,0),tP=C.reduce((s,c)=>s+cs(c.id).paid,0),tD=tB-tP;
+    const tJ=D.reduce((s,d)=>s+d.jars,0),tR=R.reduce((s,r)=>s+r.jars,0);
+    const dc=C.filter(c=>cs(c.id).due>0).sort((a,b)=>cs(b.id).due-cs(a.id).due);
+    const rows=[
+      {l:"মুঠ গ্ৰাহক",v:C.length+"জন",c:"var(--b)"},
+      {l:"মুঠ জাৰ দিলে",v:tJ+"টা",c:"var(--b)"},
+      {l:"জাৰ ঘূৰাল",v:tR+"টা",c:"var(--o)"},
+      {l:"হাতত আছে",v:(tJ-tR)+"টা",c:"var(--p)"},
+      {l:"মুঠ বিল",v:fmt(tB),c:"var(--t)"},
+      {l:"মুঠ পোৱা",v:fmt(tP),c:"var(--g)"},
+      {l:"মুঠ বাকী",v:fmt(tD),c:tD>0?"var(--r)":"var(--g)"},
+      {l:"মুঠ Expense",v:fmt(E.reduce((s,e)=>s+e.amount,0)),c:"var(--r)"},
+      {l:"Net Profit",v:fmt(tP-E.reduce((s,e)=>s+e.amount,0)),c:"var(--g)"},
+    ];
+    document.getElementById("sumcont").innerHTML=
+      '<div class="scard2">'
+      +'<div style="font-weight:800;font-size:15px;margin-bottom:12px">📊 সামগ্ৰিক চিত্ৰ</div>'
+      +rows.map(r=>'<div class="srow"><span style="color:var(--m);font-size:13px">'+r.l+'</span><span style="color:'+r.c+';font-weight:800;font-size:14px">'+r.v+'</span></div>').join("")
+      +'</div>'
+      +'<div style="padding:0 14px 8px;font-size:11px;font-weight:700;color:var(--r);text-transform:uppercase;letter-spacing:.5px">⚠️ বাকী থকা গ্ৰাহক</div>'
+      +(!dc.length?'<div class="empty" style="padding:20px"><div class="ei">✅</div><div>সকলোৰে হিচাব চাফা!</div></div>':"")
+      +dc.map(c=>{
+        const s=cs(c.id);
+        return '<div class="duc" onclick="G.oDet(\''+c.id+'\')">'
+          +'<div>'
+          +'<div style="font-weight:800;font-size:14px">'+c.name+'</div>'
+          +'<div style="font-size:11px;color:var(--m)">'+(c.phone||"—")+(c.route?" · 🗺️"+c.route:"")+'</div>'
+          +'<button onclick="event.stopPropagation();G.sWA(\''+c.id+'\')" style="background:#dcfce7;border:1px solid #bbf7d0;color:var(--g);border-radius:7px;padding:3px 9px;font-size:11px;font-weight:700;margin-top:5px">📲 WhatsApp</button>'
+          +'</div>'
+          +'<div style="text-align:right">'
+          +'<div style="font-size:17px;font-weight:900;color:var(--r)">'+fmt(s.due)+'</div>'
+          +'<div style="font-size:10px;color:var(--m)">বাকী</div>'
+          +'</div></div>';
+      }).join("");
+  },
+
+  // ─── REPORT ───────────────────────────────────────────────────────────────
+  rReport:function(){
+    const rm=document.getElementById("rmonth").value;if(!rm)return;
+    const[yr,mo]=rm.split("-"),prefix=yr+"-"+mo;
+    const mLbl=MONTHS[parseInt(mo)-1]+" "+yr;
+    const map={};
+    D.filter(d=>d.date.startsWith(prefix)).forEach(d=>{
+      const c=C.find(x=>x.id===d.cid);
+      if(!map[d.cid])map[d.cid]={name:c?.name||"?",phone:c?.phone||"",jars:0,bill:0,paid:0};
+      map[d.cid].jars+=d.jars;map[d.cid].bill+=d.amount;
+    });
+    P.filter(p=>p.date.startsWith(prefix)).forEach(p=>{
+      if(!map[p.cid]){const c=C.find(x=>x.id===p.cid);map[p.cid]={name:c?.name||"?",phone:c?.phone||"",jars:0,bill:0,paid:0};}
+      map[p.cid].paid+=p.amount;
+    });
+    const rows=Object.values(map).map(r=>({...r,due:r.bill-r.paid}));
+    const tJ=rows.reduce((s,r)=>s+r.jars,0),tB=rows.reduce((s,r)=>s+r.bill,0);
+    const tP=rows.reduce((s,r)=>s+r.paid,0),tD=rows.reduce((s,r)=>s+r.due,0);
+    document.getElementById("rcont").innerHTML=
+      '<div class="scard2" style="margin:0 0 12px">'
+      +'<div style="font-weight:800;color:var(--b);margin-bottom:10px">'+mLbl+'</div>'
+      +[{l:"মুঠ জাৰ",v:tJ+"টা",c:"var(--b)"},{l:"মুঠ বিল",v:fmt(tB),c:"var(--t)"},
+        {l:"পোৱা হ\'ল",v:fmt(tP),c:"var(--g)"},{l:"বাকী",v:fmt(tD),c:tD>0?"var(--r)":"var(--g)"}]
+        .map(r=>'<div class="srow"><span style="color:var(--m);font-size:13px">'+r.l+'</span><span style="color:'+r.c+';font-weight:800">'+r.v+'</span></div>').join("")
+      +'</div>'
+      +(!rows.length?'<div class="empty" style="padding:20px"><div class="ei">📭</div><div>এই মাহত তথ্য নাই</div></div>':"")
+      +rows.map(r=>
+        '<div style="background:var(--w);border-radius:11px;padding:11px 13px;margin-bottom:7px;display:flex;justify-content:space-between;border:1px solid var(--br)">'
+        +'<div><div style="font-weight:800;font-size:13px">'+r.name+'</div><div style="font-size:11px;color:var(--m)">'+r.jars+'টা · বিল '+fmt(r.bill)+'</div></div>'
+        +'<div style="text-align:right"><div style="font-size:11px;color:var(--g)">+'+fmt(r.paid)+'</div>'
+        +'<div style="font-size:12px;font-weight:800;color:'+(r.due>0?"var(--r)":"var(--g)")+'">'+( r.due>0?"বাকী "+fmt(r.due):"✓ চাফা")+'</div></div>'
+        +'</div>'
+      ).join("")
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px">'
+      +'<button onclick="G.pRep(\''+mLbl+'\','+tJ+','+tB+','+tP+','+tD+')" style="padding:12px;background:var(--b);border:none;border-radius:13px;color:#fff;font-weight:800;font-size:13px">🖨️ Print/PDF</button>'
+      +'<button onclick="G.wRep(\''+mLbl+'\','+tJ+','+tB+','+tP+','+tD+')" style="padding:12px;background:#25d366;border:none;border-radius:13px;color:#fff;font-weight:800;font-size:13px">📲 WhatsApp</button>'
+      +'</div>';
+  },
+
+  // ─── MODALS ───────────────────────────────────────────────────────────────
+  MF:{nc:{name:"",phone:"",addr:"",price:"",size:"20L",route:""},ec:null,
+    df:{cid:"",jars:"1",size:"20L",date:td(),note:""},
+    pf:{cid:"",amount:"",date:td(),note:""},
+    rf:{cid:"",jars:"1",date:td(),note:""}},
+
+  om:function(name){
+    if(name==="addDel"){
+      if(AID){this.MF.df.cid=AID;this.MF.df.size=C.find(x=>x.id===AID)?.size||"20L";}
+      else{this.MF.df.cid="";this.MF.df.size="20L";}
+    }
+    if(name==="addPay"){this.MF.pf.cid=AID||"";}
+    if(name==="addRet"){this.MF.rf.cid=AID||"";}
+    if(name==="addCust"){this.MF.nc={name:"",phone:"",addr:"",price:"",size:"20L",route:""};}
+    if(name==="editCust"&&AID){const c=C.find(x=>x.id===AID);this.MF.ec={...c,price:c.pricePerJar,size:c.size||"20L",route:c.route||"",addr:c.addr||c.address||""};}
+    this.rM(name);
+  },
+
+  cm:function(){document.getElementById("mwrap").innerHTML="";},
+
+  rM:function(name){
+    const f=this.MF;let title="",body="";
+    const c=AID?C.find(x=>x.id===AID):null;
+
+    if(name==="addCust"){
+      title="👥 নতুন গ্ৰাহক";
+      body=fld("নাম *","text","G.MF.nc.name",f.nc.name,"গ্ৰাহকৰ নাম","G.MF.nc.name=this.value")
+        +fld("ফোন নম্বৰ","tel","",f.nc.phone,"০XXXXXXXXXX","G.MF.nc.phone=this.value")
+        +fld("ঠিকনা","text","",f.nc.addr,"গাঁও / ঘৰ নম্বৰ","G.MF.nc.addr=this.value")
+        +fld("Route/এলেকা","text","",f.nc.route,"যেনে: Ward-1","G.MF.nc.route=this.value")
+        +'<div class="fl"><div class="fl-l">জাৰৰ Size</div><div class="szbtns">'
+        +SIZES.map(sz=>'<button class="szbtn'+(f.nc.size===sz?" on":"")+"\" onclick=\"G.MF.nc.size='"+sz+"';G.rM('addCust')\">"+sz+'</button>').join("")
+        +'</div></div>'
+        +fld("💧 জাৰ প্ৰতি দাম (₹) *","number","",f.nc.price,"যেনে: 20","G.MF.nc.price=this.value")
+        +'<button class="sbtn" onclick="G.addC()">✅ গ্ৰাহক যোগ কৰক</button>';
+    }
+
+    if(name==="editCust"&&f.ec){
+      const ec=f.ec;title="✏️ তথ্য সম্পাদনা";
+      body=fld("নাম *","text","",ec.name,"নাম","G.MF.ec.name=this.value")
+        +fld("ফোন","tel","",ec.phone||"","ফোন","G.MF.ec.phone=this.value")
+        +fld("ঠিকনা","text","",ec.addr||"","ঠিকনা","G.MF.ec.addr=this.value")
+        +fld("Route","text","",ec.route||"","Route","G.MF.ec.route=this.value")
+        +'<div class="fl"><div class="fl-l">জাৰৰ Size</div><div class="szbtns">'
+        +SIZES.map(sz=>'<button class="szbtn'+((ec.size||"20L")===sz?" on":"")+"\" onclick=\"G.MF.ec.size='"+sz+"';G.rM('editCust')\">"+sz+'</button>').join("")
+        +'</div></div>'
+        +fld("💧 জাৰ প্ৰতি দাম (₹) *","number","",ec.price||ec.pricePerJar,"20","G.MF.ec.price=this.value")
+        +'<button class="sbtn" onclick="G.saveE()">✅ সংৰক্ষণ কৰক</button>';
+    }
+
+    if(name==="addDel"){
+      const sel=C.find(x=>x.id===f.df.cid),dsc=sel?cs(sel.id):null;
+      const est=parseInt(f.df.jars||0)*(sel?.pricePerJar||0);
+      title="🚚 ডেলিভাৰী দিয়ক";
+      body='<div class="fl"><div class="fl-l">গ্ৰাহক *</div>'
+        +'<select class="inp" onchange="G.MF.df.cid=this.value;G.rM(\'addDel\')"'+(AID?" disabled":"")+'>'
+        +'<option value="">— গ্ৰাহক বাছক —</option>'
+        +C.map(c=>'<option value="'+c.id+'"'+(f.df.cid===c.id?" selected":"")+'>'
+          +c.name+(c.route?" ("+c.route+")":"")+'</option>').join("")
+        +'</select></div>'
+        +(dsc?'<div class="mr">'+ms("বিল",fmt(dsc.bill),"var(--b)")+ms("পোৱা",fmt(dsc.paid),"var(--g)")+ms(dsc.due>0?"বাকী":"✓ চাফা",dsc.due>0?fmt(dsc.due):"OK",dsc.due>0?"var(--r)":"var(--g)")+'</div>':"")
+        +(sel?'<div class="fl"><div class="fl-l">জাৰৰ Size</div><div class="szbtns">'+SIZES.map(sz=>'<button class="szbtn'+((f.df.size||"20L")===sz?" on":"")+"\" onclick=\"G.MF.df.size='"+sz+"';G.rM('addDel')\">"+sz+'</button>').join("")+'</div></div>':"")
+        +fld("জাৰৰ সংখ্যা *","number","",f.df.jars,"","G.MF.df.jars=this.value")
+        +(sel&&est>0?'<div class="ibox">💰 আনুমানিক বিল: <strong>'+fmt(est)+'</strong></div>':"")
+        +fld("তাৰিখ","date","",f.df.date,"","G.MF.df.date=this.value")
+        +fld("টোকা","text","",f.df.note||"","ঐচ্ছিক","G.MF.df.note=this.value")
+        +'<button class="sbtn" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)" onclick="G.addD()">✅ ডেলিভাৰী নিশ্চিত কৰক</button>';
+    }
+
+    if(name==="addPay"){
+      const sel=C.find(x=>x.id===f.pf.cid),due=sel?cs(sel.id).due:0;
+      title="💰 পেমেন্ট লওক";
+      body='<div class="fl"><div class="fl-l">গ্ৰাহক *</div>'
+        +'<select class="inp" onchange="G.MF.pf.cid=this.value;G.rM(\'addPay\')"'+(AID?" disabled":"")+'>'
+        +'<option value="">— গ্ৰাহক বাছক —</option>'
+        +C.map(c=>{const d=cs(c.id).due;return'<option value="'+c.id+'"'+(f.pf.cid===c.id?" selected":"")+'>'
+          +c.name+(d>0?" (বাকী ₹"+d+")":"")+'</option>'}).join("")
+        +'</select></div>'
+        +(sel&&due>0?'<div class="wbox">⚠️ বাকী আছে: <strong>'+fmt(due)+'</strong></div>':"")
+        +'<div class="fl"><div class="fl-l">পৰিমাণ (₹) *</div><div class="inpr">'
+        +'<input class="inp" type="number" value="'+(f.pf.amount||"")+'" placeholder="0.00" oninput="G.MF.pf.amount=this.value" style="flex:1">'
+        +(due>0?'<button onclick="G.MF.pf.amount=\''+due+'\';G.rM(\'addPay\')" style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:0 12px;color:var(--b);font-weight:700;white-space:nowrap">সম্পূৰ্ণ</button>':"")
+        +'</div></div>'
+        +fld("তাৰিখ","date","",f.pf.date||td(),"","G.MF.pf.date=this.value")
+        +fld("টোকা","text","",f.pf.note||"","ঐচ্ছিক","G.MF.pf.note=this.value")
+        +'<button class="sbtn" style="background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 4px 14px rgba(22,163,74,.3)" onclick="G.addP()">✅ পেমেন্ট নিশ্চিত কৰক</button>';
+    }
+
+    if(name==="addRet"){
+      const sel=C.find(x=>x.id===f.rf.cid),rsc=sel?cs(sel.id):null;
+      title="↩️ জাৰ Return";
+      body='<div class="fl"><div class="fl-l">গ্ৰাহক *</div>'
+        +'<select class="inp" onchange="G.MF.rf.cid=this.value;G.rM(\'addRet\')"'+(AID?" disabled":"")+'>'
+        +'<option value="">— গ্ৰাহক বাছক —</option>'
+        +C.map(c=>{const rs=cs(c.id);return'<option value="'+c.id+'"'+(f.rf.cid===c.id?" selected":"")+'>'
+          +c.name+" (হাতত: "+rs.with+"টা)"+'</option>'}).join("")
+        +'</select></div>'
+        +(rsc?'<div class="mr">'+ms("দিলে",rsc.jars+"টা","var(--b)")+ms("ঘূৰাল",rsc.ret+"টা","var(--o)")+ms("হাতত",rsc.with+"টা","var(--p)")+'</div>':"")
+        +fld("কিমান জাৰ ঘূৰাই দিলে *","number","",f.rf.jars,"","G.MF.rf.jars=this.value")
+        +fld("তাৰিখ","date","",f.rf.date,"","G.MF.rf.date=this.value")
+        +fld("টোকা","text","",f.rf.note||"","ঐচ্ছিক","G.MF.rf.note=this.value")
+        +'<button class="sbtn" style="background:linear-gradient(135deg,#d97706,#b45309);box-shadow:0 4px 14px rgba(217,119,6,.3)" onclick="G.addR()">↩️ Return নিশ্চিত কৰক</button>';
+    }
+
+    if(name==="addExp"){
+      const MF2=this.MF;
+      if(!MF2.ef)MF2.ef={cat:EXP_CATS[0],amount:"",date:td(),note:""};
+      const ef=MF2.ef;
+      title="💸 নতুন Expense";
+      body='<div class="fl"><div class="fl-l">শ্ৰেণী</div>'+
+        '<select class="inp" onchange="G.MF.ef.cat=this.value">'+
+        EXP_CATS.map(c=>'<option value="'+c+'"'+(ef.cat===c?' selected':'')+'>'+c+'</option>').join("")+
+        '</select></div>'+
+        fld("পৰিমাণ (₹) *","number","",ef.amount,"0.00","G.MF.ef.amount=this.value")+
+        fld("তাৰিখ","date","",ef.date,"","G.MF.ef.date=this.value")+
+        fld("টোকা","text","",ef.note||"","ঐচ্ছিক","G.MF.ef.note=this.value")+
+        '<button class="sbtn" style="background:linear-gradient(135deg,#dc2626,#b91c1c);box-shadow:0 4px 14px rgba(220,38,38,.3)" onclick="G.addE()">✅ Expense যোগ কৰক</button>';
+    }
+
+    if(name==="backup"){
+      title="🔒 Backup & Restore";
+      body='<div class="wbox">⚠️ Backup ফাইলটো নিৰাপদ ঠাইত ৰাখক।</div>'
+        +'<div class="ibox">📦 বৰ্তমান: <b>'+C.length+'</b> গ্ৰাহক · <b>'+D.length+'</b> ডেলিভাৰী · <b>'+P.length+'</b> পেমেন্ট</div>'
+        +'<button class="sbtn" style="margin-bottom:12px" onclick="G.bkp()">📥 Backup Download কৰক</button>'
+        +'<div class="fl-l" style="margin-bottom:8px">📤 Restore কৰক</div>'
+        +'<label style="display:block;background:#f8fafc;border:2px dashed #bfdbfe;border-radius:13px;padding:18px;text-align:center;cursor:pointer;color:var(--b);font-size:13px;font-weight:700">📁 Backup File বাছক (.json)<input type="file" accept=".json" style="display:none" onchange="G.rst(this)"></label>';
+    }
+
+    document.getElementById("mwrap").innerHTML=
+      '<div class="overlay" onclick="G.cm()">'
+      +'<div class="modal" onclick="event.stopPropagation()">'
+      +'<div class="mhdr"><div class="mtitle">'+title+'</div><button class="mx" onclick="G.cm()">✕</button></div>'
+      +body+'</div></div>';
+  },
+
+  // ─── CRUD ─────────────────────────────────────────────────────────────────
+  addC:function(){
+    const n=this.MF.nc;
+    if(!n.name.trim())return toast("নাম দিয়ক!","#dc2626");
+    if(!n.price||isNaN(n.price))return toast("দাম দিয়ক!","#dc2626");
+    C.push({id:uid(),name:n.name.trim(),phone:n.phone||"",addr:n.addr||"",address:n.addr||"",route:n.route||"",size:n.size||"20L",pricePerJar:parseFloat(n.price),createdAt:td()});
+    save();this.cm();toast("নতুন গ্ৰাহক যোগ হ'ল ✓");
+    this.rHome();
+    if(document.getElementById("s-custs").classList.contains("on"))this.rCusts();
+  },
+
+  saveE:function(){
+    const ec=this.MF.ec;if(!ec)return;
+    if(!ec.name.trim())return toast("নাম দিয়ক!","#dc2626");
+    const pr=parseFloat(ec.price||ec.pricePerJar);
+    if(!pr||isNaN(pr))return toast("দাম দিয়ক!","#dc2626");
+    C=C.map(c=>c.id===ec.id?{...c,name:ec.name,phone:ec.phone||"",addr:ec.addr||"",address:ec.addr||"",route:ec.route||"",size:ec.size||"20L",pricePerJar:pr}:c);
+    save();this.cm();toast("তথ্য আপডেট হ'ল ✓");
+    document.getElementById("dtitle").textContent=ec.name;
+    this.rDet();
+  },
+
+  delCust:function(id){
+    if(!confirm("এই গ্ৰাহক মচিব? সকলো তথ্য হেৰাব!"))return;
+    C=C.filter(c=>c.id!==id);D=D.filter(d=>d.cid!==id);
+    P=P.filter(p=>p.cid!==id);R=R.filter(r=>r.cid!==id);
+    save();AID=null;this.go("s-custs");toast("গ্ৰাহক মচা হ'ল","#64748b");
+  },
+
+  addD:function(){
+    const f=this.MF.df;
+    if(!f.cid)return toast("গ্ৰাহক বাছক!","#dc2626");
+    if(!f.jars||f.jars<1)return toast("জাৰৰ সংখ্যা দিয়ক!","#dc2626");
+    const c=C.find(x=>x.id===f.cid);
+    D.unshift({id:uid(),cid:f.cid,jars:parseInt(f.jars),size:f.size||"20L",date:f.date||td(),note:f.note||"",amount:parseInt(f.jars)*(c?.pricePerJar||0)});
+    save();this.MF.df={cid:f.cid,jars:"1",size:c?.size||"20L",date:td(),note:""};this.cm();
+    toast(f.jars+"টা জাৰ ডেলিভাৰী হ'ল ✓");
+    this.rHome();
+    if(AID===f.cid)this.rDet();
+    if(document.getElementById("s-dels").classList.contains("on"))this.rDels();
+  },
+
+  addP:function(){
+    const f=this.MF.pf;
+    if(!f.cid)return toast("গ্ৰাহক বাছক!","#dc2626");
+    if(!f.amount||isNaN(f.amount)||+f.amount<=0)return toast("সঠিক পৰিমাণ দিয়ক!","#dc2626");
+    const c=C.find(x=>x.id===f.cid),prevDue=cs(f.cid).due,amt=parseFloat(f.amount);
+    P.unshift({id:uid(),cid:f.cid,amount:amt,date:f.date||td(),note:f.note||""});
+    save();this.MF.pf={cid:f.cid,amount:"",date:td(),note:""};this.cm();
+    this.sPC(c?.name||"",amt,Math.max(0,prevDue-amt));
+    this.rHome();
+    if(AID===f.cid)this.rDet();
+  },
+
+  addR:function(){
+    const f=this.MF.rf;
+    if(!f.cid)return toast("গ্ৰাহক বাছক!","#dc2626");
+    if(!f.jars||f.jars<1)return toast("জাৰৰ সংখ্যা দিয়ক!","#dc2626");
+    const rsc=cs(f.cid);
+    if(parseInt(f.jars)>rsc.with)return toast("হাতত মাত্ৰ "+rsc.with+"টা জাৰ!","#dc2626");
+    R.unshift({id:uid(),cid:f.cid,jars:parseInt(f.jars),date:f.date||td(),note:f.note||""});
+    save();this.MF.rf={cid:f.cid,jars:"1",date:td(),note:""};this.cm();
+    toast(f.jars+"টা জাৰ return হ'ল ✓","#d97706");
+    this.rHome();
+    if(AID===f.cid)this.rDet();
+    if(document.getElementById("s-jars").classList.contains("on"))this.rJars();
+  },
+
+  de:function(type,id){
+    if(type==="D")D=D.filter(d=>d.id!==id);
+    else if(type==="P")P=P.filter(p=>p.id!==id);
+    else R=R.filter(r=>r.id!==id);
+    save();toast("মচা হ'ল","#64748b");
+    this.rHome();
+    if(AID)this.rDet();
+    if(document.getElementById("s-dels").classList.contains("on"))this.rDels();
+  },
+
+  // ─── EXPENSES ────────────────────────────────────────────────────────────
+  rExp:function(){
+    const el=document.getElementById("explist");
+    const tE=E.reduce((s,e)=>s+e.amount,0);
+    const tP=C.reduce((s,c)=>s+cs(c.id).paid,0);
+    if(!E.length){
+      el.innerHTML='<div style="padding:0 14px 10px"><div style="background:var(--w);border-radius:13px;padding:13px;display:flex;justify-content:space-between;box-shadow:0 1px 5px rgba(0,0,0,.05);margin-bottom:10px"><span style="color:var(--m);font-size:13px">মুঠ Expense</span><span style="font-weight:800;color:var(--r)">₹0.00</span></div></div><div class="empty"><div class="ei">💸</div><div>কোনো Expense নাই</div></div>';
+      return;
+    }
+    // Group by category
+    const catMap={};
+    E.forEach(e=>{if(!catMap[e.cat])catMap[e.cat]=0;catMap[e.cat]+=e.amount;});
+    el.innerHTML=
+      '<div style="padding:0 14px 10px">'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px">'+
+      '<div style="background:var(--w);border-radius:13px;padding:13px;box-shadow:0 1px 5px rgba(0,0,0,.05)"><div style="font-size:11px;color:var(--m);margin-bottom:3px">মুঠ Expense</div><div style="font-size:18px;font-weight:900;color:var(--r)">'+fmt(tE)+'</div></div>'+
+      '<div style="background:var(--w);border-radius:13px;padding:13px;box-shadow:0 1px 5px rgba(0,0,0,.05)"><div style="font-size:11px;color:var(--m);margin-bottom:3px">Net Profit</div><div style="font-size:18px;font-weight:900;color:var(--g)">'+fmt(tP-tE)+'</div></div>'+
+      '</div>'+
+      // Category breakdown
+      '<div style="background:var(--w);border-radius:13px;padding:13px;box-shadow:0 1px 5px rgba(0,0,0,.05);margin-bottom:12px">'+
+      '<div style="font-weight:800;font-size:14px;margin-bottom:10px">শ্ৰেণী অনুযায়ী</div>'+
+      Object.entries(catMap).map(([cat,amt])=>
+        '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--br)">'+
+        '<span style="color:var(--m);font-size:13px">💸 '+cat+'</span>'+
+        '<span style="color:var(--r);font-weight:800">'+fmt(amt)+'</span></div>'
+      ).join("")+
+      '</div></div>'
+      // List
+      +E.slice(0,80).map(e=>
+        '<div style="background:var(--w);border-radius:13px;padding:11px 13px;margin:0 14px 7px;display:flex;align-items:center;gap:9px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid var(--r)">'+
+        '<div style="width:34px;height:34px;border-radius:9px;background:#fff1f2;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">💸</div>'+
+        '<div style="flex:1"><div style="font-weight:800;font-size:14px;color:var(--r)">'+fmt(e.amount)+'</div>'+
+        '<div style="font-size:11px;color:var(--m)">'+e.cat+' · '+e.date+(e.note?' · '+e.note:"")+"</div></div>"+
+        '<button class="tdel" onclick="G.delE(\''+e.id+'\')">🗑</button></div>'
+      ).join("");
+  },
+
+  delE:function(id){E=E.filter(e=>e.id!==id);save();toast("মচা হ'ল","#64748b");this.rExp();this.rHome();},
+
+  qPay:function(cid){const due=cs(cid).due;AID=cid;this.MF.pf={cid,amount:due>0?String(due):"",date:td(),note:""};this.rM("addPay");},
+  qRet:function(cid){AID=cid;this.MF.rf={cid,jars:"1",date:td(),note:""};this.rM("addRet");},
+
+  addE:function(){
+    const ef=this.MF.ef;
+    if(!ef.amount||isNaN(ef.amount)||+ef.amount<=0)return toast("পৰিমাণ দিয়ক!","#dc2626");
+    E.unshift({id:uid(),cat:ef.cat,amount:parseFloat(ef.amount),date:ef.date||td(),note:ef.note||""});
+    save();this.MF.ef={cat:EXP_CATS[0],amount:"",date:td(),note:""};this.cm();
+    toast("Expense যোগ হ'ল ✓","#dc2626");
+    this.rHome();
+    if(document.getElementById("s-exp").classList.contains("on"))this.rExp();
+  },
+
+  // ─── PAY CONFIRM ──────────────────────────────────────────────────────────
+  sPC:function(name,amt,rem){
+    clearTimeout(pct);
+    document.getElementById("pcwrap").innerHTML=
+      '<div class="pconf"><div class="pbox">'
+      +'<div style="font-size:46px;margin-bottom:7px">✅</div>'
+      +'<div style="font-size:11px;color:var(--m);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">পেমেন্ট পোৱা গ\'ল</div>'
+      +'<div style="font-size:28px;font-weight:900;color:var(--g);margin-bottom:4px">'+fmt(amt)+'</div>'
+      +'<div style="font-size:13px;color:var(--m);margin-bottom:14px">'+name+'ৰ পৰা</div>'
+      +'<div style="background:'+(rem>0?"#fee2e2":"#dcfce7")+';border-radius:13px;padding:11px">'
+      +(rem>0?'<div style="font-size:11px;color:var(--r);margin-bottom:3px">এতিয়াও বাকী</div><div style="font-size:20px;font-weight:900;color:var(--r)">'+fmt(rem)+'</div>'
+        :'<div style="font-size:13px;color:var(--g);font-weight:800">🎉 সম্পূৰ্ণ পৰিশোধ!</div>')
+      +'</div></div></div>';
+    pct=setTimeout(()=>document.getElementById("pcwrap").innerHTML="",3500);
+  },
+
+  // ─── WHATSAPP ─────────────────────────────────────────────────────────────
+  sWA:function(cid){
+    const c=C.find(x=>x.id===cid),s=cs(cid);
+    const ds=D.filter(d=>d.cid===cid).slice(0,6);
+    const lines=[];
+    lines.push("💧 *"+BIZ.name+" — হিচাব*");
+    lines.push("👤 *"+c.name+"*");
+    if(c.phone)lines.push("📞 "+c.phone);
+    lines.push("");
+    lines.push("📦 মুঠ জাৰ: *"+s.jars+"টা*");
+    lines.push("↩️ ঘূৰাল: *"+s.ret+"টা*");
+    lines.push("🫙 হাতত: *"+s.with+"টা*");
+    lines.push("🧾 মুঠ বিল: *"+fmt(s.bill)+"*");
+    lines.push("✅ পোৱা: *"+fmt(s.paid)+"*");
+    lines.push((s.due>0?"⚠️":"✅")+" বাকী: *"+fmt(s.due)+"*");
+    if(ds.length){
+      lines.push("");lines.push("📋 *শেষ ডেলিভাৰী:*");
+      ds.forEach(d=>lines.push("• "+d.date+": "+d.jars+"টা "+(d.size||"20L")+" — "+fmt(d.amount)));
+    }
+    lines.push("");lines.push("📍 "+BIZ.addr);lines.push("📞 "+BIZ.phone);
+    const msg=lines.join("\n");
+    const ph=c.phone?c.phone.replace(/\D/g,""):"";
+    location.href=ph?"https://wa.me/91"+ph+"?text="+encodeURIComponent(msg):"https://wa.me/?text="+encodeURIComponent(msg);
+  },
+
+  wRep:function(mLbl,tJ,tB,tP,tD){
+    const rm=document.getElementById("rmonth").value;if(!rm)return;
+    const[yr,mo]=rm.split("-"),prefix=yr+"-"+mo;
+    const map={};
+    D.filter(d=>d.date.startsWith(prefix)).forEach(d=>{const c=C.find(x=>x.id===d.cid);if(!map[d.cid])map[d.cid]={name:c?.name||"?",jars:0,bill:0,paid:0};map[d.cid].jars+=d.jars;map[d.cid].bill+=d.amount;});
+    P.filter(p=>p.date.startsWith(prefix)).forEach(p=>{if(!map[p.cid]){const c=C.find(x=>x.id===p.cid);map[p.cid]={name:c?.name||"?",jars:0,bill:0,paid:0};}map[p.cid].paid+=p.amount;});
+    const rows=Object.values(map).map(r=>({...r,due:r.bill-r.paid}));
+    const lines=["💧 *"+BIZ.name+" — "+mLbl+" Report*",""];
+    rows.forEach(r=>{
+      lines.push("👤 "+r.name+": "+r.jars+"jar | Bill:"+fmt(r.bill)+" | Paid:"+fmt(r.paid)+" | Due:"+(r.due>0?fmt(r.due):"Clear"));
+    });
+    lines.push("","Total: "+tJ+"jar | "+fmt(tB)+" | Paid:"+fmt(tP)+" | Due:"+fmt(tD),"📍 "+BIZ.addr);
+    location.href="https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
+  },
+
+  pRep:function(mLbl,tJ,tB,tP,tD){
+    const rm=document.getElementById("rmonth").value;if(!rm)return;
+    const[yr,mo]=rm.split("-"),prefix=yr+"-"+mo;
+    const map={};
+    D.filter(d=>d.date.startsWith(prefix)).forEach(d=>{const c=C.find(x=>x.id===d.cid);if(!map[d.cid])map[d.cid]={name:c?.name||"?",phone:c?.phone||"",jars:0,bill:0,paid:0};map[d.cid].jars+=d.jars;map[d.cid].bill+=d.amount;});
+    P.filter(p=>p.date.startsWith(prefix)).forEach(p=>{if(!map[p.cid]){const c=C.find(x=>x.id===p.cid);map[p.cid]={name:c?.name||"?",phone:c?.phone||"",jars:0,bill:0,paid:0};}map[p.cid].paid+=p.amount;});
+    const rows=Object.values(map).map(r=>({...r,due:r.bill-r.paid}));
+    const html="<html><head><meta charset='utf-8'><style>body{font-family:sans-serif;padding:20px;color:#111;max-width:600px;margin:0 auto}h2{text-align:center;color:#0284c7}p{text-align:center;color:#64748b;font-size:12px;margin-bottom:16px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#0284c7;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #e2e8f0}tr:nth-child(even) td{background:#f8fafc}.tot td{font-weight:800;background:#eff6ff;border-top:2px solid #0284c7}.due{color:#dc2626;font-weight:700}.ok{color:#16a34a;font-weight:700}</style></head><body>"
+      +"<h2>💧 "+BIZ.name+"</h2><p>"+BIZ.addr+" | "+BIZ.phone+"<br>"+mLbl+"</p>"
+      +"<table><tr><th>#</th><th>গ্ৰাহক</th><th>ফোন</th><th>জাৰ</th><th>বিল</th><th>পোৱা</th><th>বাকী</th></tr>"
+      +rows.map((r,i)=>"<tr><td>"+(i+1)+"</td><td>"+r.name+"</td><td>"+(r.phone||"—")+"</td><td>"+r.jars+"</td><td>"+fmt(r.bill)+"</td><td class='ok'>"+fmt(r.paid)+"</td><td class='"+(r.due>0?"due":"ok")+"'>"+fmt(r.due)+"</td></tr>").join("")
+      +"<tr class='tot'><td colspan='3'>মুঠ</td><td>"+tJ+"</td><td>"+fmt(tB)+"</td><td class='ok'>"+fmt(tP)+"</td><td class='due'>"+fmt(tD)+"</td></tr>"
+      +"</table></body></html>";
+    const blob=new Blob([html],{type:"text/html"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download=mLbl+"_report.html";
+    document.body.appendChild(a);a.click();
+    document.body.removeChild(a);URL.revokeObjectURL(url);
+    toast("📄 Report download হ'ল","#0284c7");
+  },
+
+  // ─── BACKUP ───────────────────────────────────────────────────────────────
+  bkp:function(){
+    const data=JSON.stringify({customers:C,deliveries:D,payments:P,returns:R,expenses:E,backupDate:td()},null,2);
+    const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="sital_pani_"+td()+".json";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+    toast("Backup download হ'ল ✓");
+  },
+
+  rst:function(input){
+    const file=input.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const d=JSON.parse(ev.target.result);
+        if(!d.customers||!d.deliveries||!d.payments)throw new Error();
+        C=d.customers;D=d.deliveries;P=d.payments;R=d.returns||[];E=d.expenses||[];
+        save();this.cm();toast("তথ্য পুনৰুদ্ধাৰ হ'ল ✓");this.rHome();
+      }catch{toast("ভুল file!","#dc2626");}
+    };
+    reader.readAsText(file);input.value="";
+  },
+};
+
+// ─── FIELD HELPERS ───────────────────────────────────────────────────────────
+function fld(label,type,id,val,ph,oninput){
+  return '<div class="fl"><div class="fl-l">'+label+'</div>'
+    +'<input class="inp" type="'+type+'" value="'+(val||"")+'" placeholder="'+ph+'" oninput="'+oninput+'"></div>';
+}
+function ms(l,v,col){
+  return '<div class="ms"><div class="ms-v" style="color:'+col+'">'+v+'</div><div class="ms-l">'+l+'</div></div>';
+}
+
+// ─── PWA ─────────────────────────────────────────────────────────────────────
+let dp;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isSA=window.navigator.standalone||window.matchMedia("(display-mode: standalone)").matches;
+if(!isSA){
+  if(isIOS){setTimeout(()=>document.getElementById("ibar").style.display="block",2000);}
+  else{
+    window.addEventListener("beforeinstallprompt",e=>{
+      e.preventDefault();dp=e;
+      setTimeout(()=>document.getElementById("ibar").style.display="block",1500);
+    });
+    const ib=document.getElementById("ibtn");
+    if(ib)ib.onclick=async()=>{
+      if(dp){dp.prompt();const{outcome}=await dp.userChoice;dp=null;document.getElementById("ibar").style.display="none";}
+    };
+  }
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+G.rHome();
+</script>
+
+<script>
+// ── Generate App Icon & PWA Manifest ────────────────────────────────────────
+(function(){
+  try{
+    // Draw beautiful water drop icon on canvas
+    const sz=512;
+    const cv=document.createElement('canvas');
+    cv.width=sz;cv.height=sz;
+    const ctx=cv.getContext('2d');
+
+    // Background - rounded square
+    const grad=ctx.createLinearGradient(0,0,sz,sz);
+    grad.addColorStop(0,'#0ea5e9');
+    grad.addColorStop(1,'#0369a1');
+    ctx.fillStyle=grad;
+    const r=100;
+    ctx.beginPath();
+    ctx.moveTo(r,0);ctx.lineTo(sz-r,0);
+    ctx.quadraticCurveTo(sz,0,sz,r);
+    ctx.lineTo(sz,sz-r);ctx.quadraticCurveTo(sz,sz,sz-r,sz);
+    ctx.lineTo(r,sz);ctx.quadraticCurveTo(0,sz,0,sz-r);
+    ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);
+    ctx.closePath();ctx.fill();
+
+    // Water drop shape
+    ctx.fillStyle='rgba(255,255,255,0.95)';
+    ctx.beginPath();
+    ctx.moveTo(sz/2,80);
+    ctx.bezierCurveTo(sz/2,80, 120,230, 120,330);
+    ctx.bezierCurveTo(120,420, 190,460, sz/2,460);
+    ctx.bezierCurveTo(sz-190,460, sz-120,420, sz-120,330);
+    ctx.bezierCurveTo(sz-120,230, sz/2,80, sz/2,80);
+    ctx.fill();
+
+    // Inner blue tint
+    ctx.fillStyle='rgba(14,165,233,0.15)';
+    ctx.beginPath();
+    ctx.moveTo(sz/2,120);
+    ctx.bezierCurveTo(sz/2,120, 148,248, 148,330);
+    ctx.bezierCurveTo(148,404, 208,440, sz/2,440);
+    ctx.bezierCurveTo(sz-208,440, sz-148,404, sz-148,330);
+    ctx.bezierCurveTo(sz-148,248, sz/2,120, sz/2,120);
+    ctx.fill();
+
+    // Shine highlight
+    ctx.fillStyle='rgba(255,255,255,0.6)';
+    ctx.beginPath();
+    ctx.ellipse(196,260,28,55,-0.45,0,Math.PI*2);
+    ctx.fill();
+
+    // Text "SP" at bottom
+    ctx.fillStyle='#0ea5e9';
+    ctx.font='bold 80px -apple-system,sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText('💧',sz/2,sz/2+10);
+
+    const png=cv.toDataURL('image/png');
+
+    // Set apple touch icon
+    document.getElementById('apple-icon').href=png;
+
+    // Create & set manifest
+    const manifest={
+      name:'শীতল পানী',
+      short_name:'শীতল পানী',
+      description:'পানী ডেলিভাৰী হিচাব ব্যৱস্থাপনা',
+      start_url:'.',
+      display:'standalone',
+      background_color:'#ffffff',
+      theme_color:'#0ea5e9',
+      orientation:'portrait',
+      icons:[
+        {src:png,sizes:'512x512',type:'image/png',purpose:'any maskable'},
+        {src:png,sizes:'192x192',type:'image/png',purpose:'any maskable'},
+      ]
+    };
+    const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+    document.getElementById('manifest-link').href=URL.createObjectURL(blob);
+
+  }catch(e){console.log('Icon gen error:',e);}
+})();
+</script>
+
+</body>
+</html>
